@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Bespoke Concierge | Premium In-Home Tailoring</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --gold: #C5A059;
+            --dark-navy: #0F141E;
+            --deep-gray: #1A1F29;
+            --text-white: #F4F4F4;
+            --muted-gold: rgba(197, 160, 89, 0.2);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            background-color: var(--dark-navy);
+            color: var(--text-white);
+            font-family: 'Montserrat', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 60vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(15, 20, 30, 0.8), rgba(15, 20, 30, 0.8)), 
+                        url('https://images.unsplash.com/photo-1594932224828-b4b059bdb98f?auto=format&fit=crop&q=80&w=2000');
+            background-size: cover;
+            background-position: center;
+            padding: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            letter-spacing: 4px;
+            color: var(--gold);
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        /* RCP Glow Effect - No Underline */
+        .highlight-letter {
+            font-size: 1.2em;
+            font-weight: 700;
+            text-shadow: 0px 0px 20px rgba(197, 160, 89, 0.8);
+            display: inline-block;
+        }
+
+        .hero p { font-size: 1.1rem; letter-spacing: 3px; font-weight: 300; max-width: 600px; }
+
+        /* Gallery Button Above Form */
+        .gallery-nav-wrapper { text-align: center; margin-bottom: 30px; }
+        .btn-outline-gold {
+            background: transparent;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 12px 30px;
+            font-size: 0.8rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: 0.4s;
+            text-decoration: none;
+            display: inline-block;
+        }
+        .btn-outline-gold:hover { background: var(--gold); color: var(--dark-navy); }
+
+        /* Booking Container */
+        .booking-section { padding: 0 20px 80px 20px; margin-top: -100px; }
+        .booking-card {
+            max-width: 700px;
+            margin: 0 auto;
+            background: var(--deep-gray);
+            border: 1px solid var(--gold);
+            padding: 60px;
+            box-shadow: 0 50px 100px rgba(0,0,0,0.8);
+            position: relative;
+            min-height: 500px;
+        }
+
+        .header-box { text-align: center; margin-bottom: 40px; }
+        .badge {
+            display: inline-block;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 5px 15px;
+            font-size: 0.7rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        .header-box h2 { font-family: 'Playfair Display', serif; font-size: 2.2rem; margin-bottom: 15px; }
+        .notice-text { color: #888; font-size: 0.9rem; font-style: italic; }
+
+        /* Form Styling */
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .input-group { display: flex; flex-direction: column; margin-bottom: 25px; }
+        .full-width { grid-column: span 2; }
+        label { font-size: 0.7rem; letter-spacing: 2px; color: var(--gold); margin-bottom: 10px; font-weight: 600; }
+        input, select {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid #444;
+            color: white;
+            padding: 12px 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            transition: border-color 0.3s ease;
+        }
+        input:focus, select:focus { outline: none; border-bottom: 1px solid var(--gold); }
+        select option { background-color: var(--deep-gray); color: white; }
+
+        .btn-submit {
+            grid-column: span 2;
+            background: var(--gold);
+            color: var(--dark-navy);
+            border: none;
+            padding: 20px;
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+        .btn-submit:hover { background: white; transform: translateY(-2px); }
+
+        /* Success Screen */
+        #success-message {
+            display: none;
+            text-align: center;
+            padding: 40px 0;
+            animation: fadeIn 1s ease forwards;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .success-icon { font-size: 4rem; color: var(--gold); margin-bottom: 20px; }
+
+        /* Footer Note */
+        .footer-note { text-align: center; margin-top: 30px; font-size: 0.8rem; color: #666; line-height: 1.8; }
+
+        /* Content Sections Styling */
+        .content-section { max-width: 1000px; margin: 60px auto; padding: 40px 20px; }
+        .section-title { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--gold); text-align: center; margin-bottom: 40px; text-transform: uppercase; letter-spacing: 2px; }
+
+        .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; margin-bottom: 80px; }
+        .gallery-item { position: relative; overflow: hidden; height: 400px; border: 1px solid #222; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; filter: grayscale(30%); }
+        .gallery-item:hover img { transform: scale(1.1); filter: grayscale(0%); }
+        .gallery-overlay { position: absolute; bottom: 0; left: 0; right: 0; background: linear-gradient(transparent, rgba(0,0,0,0.8)); padding: 20px; opacity: 0; transition: 0.4s; }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+
+        .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; margin-bottom: 100px; }
+        .info-text h3 { font-family: 'Playfair Display', serif; font-size: 1.8rem; margin-bottom: 20px; color: var(--gold); }
+        .info-text p { margin-bottom: 20px; color: #ccc; line-height: 1.8; }
+
+        .procedure-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; text-align: center; }
+        .step-card { background: var(--deep-gray); padding: 30px; border: 1px solid #333; transition: 0.3s; }
+        .step-card:hover { border-color: var(--gold); }
+        .step-number { font-family: 'Playfair Display', serif; font-size: 2.5rem; color: var(--gold); display: block; margin-bottom: 10px; }
+
+        .contact-box { text-align: center; background: var(--muted-gold); padding: 50px; border-radius: 4px; }
+
+        @media (max-width: 768px) {
+            .form-grid, .info-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.2rem; }
+            .booking-card { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <p>ESTABLISHED 2026</p>
+        <h1><span class="highlight-letter">R</span>OYAL <span class="highlight-letter">C</span>LOTHING <span class="highlight-letter">P</span>ARADISE</h1>
+        <p>Master Tailoring & Precision Measurement in the Comfort of Your Home.</p>
+    </section>
+
+    <section class="booking-section">
+        <div class="gallery-nav-wrapper">
+            <a href="#lookbook" class="btn-outline-gold">View Lookbook Gallery</a>
+        </div>
+
+        <div class="booking-card">
+            <div id="booking-form-area">
+                <div class="header-box">
+                    <span class="badge">Privately Commissioned</span>
+                    <h2>Request a Fitting</h2>
+                    <p class="notice-text">All initial home consultations are complimentary.</p>
+                </div>
+
+                <form id="tailorForm" action="https://formspree.io/f/mlggepkw" method="POST" class="form-grid">
+                    <div class="input-group full-width">
+                        <label>FULL NAME</label>
+                        <input type="text" name="name" id="name" placeholder="Sir/Madam, please enter your name" required>
+                    </div>
+                    <div class="input-group">
+                        <label>PHONE NUMBER</label>
+                        <input type="tel" name="phone" placeholder="For verification call" required>
+                    </div>
+                    <div class="input-group">
+                        <label>GARMENT</label>
+                        <select name="garment" required>
+                            <option value="" disabled selected>Choose a garment...</option>
+                            <option>Coat/s</option>
+                            <option>Shirt/s</option>
+                            <option>Trouser/s</option>
+                            <option>Signature Waistcoat/s</option>
+                            <option>Two-piece Suit/s</option>
+                            <option>Three-piece Suit/s</option>
+                        </select>
+                    </div>
+                    <div class="input-group full-width">
+                        <label>QUANTITY</label>
+                        <input type="number" name="quantity" placeholder="e.g. 2" min="1" required>
+                    </div>
+                    <div class="input-group full-width">
+                        <label>RESIDENCE ADDRESS</label>
+                        <input type="text" name="address" placeholder="House No, Street, Landmark, City" required>
+                    </div>
+                    <div class="input-group full-width">
+                        <label>PREFERRED DATE</label>
+                        <input type="date" name="date" required>
+                    </div>
+                    <button type="submit" class="btn-submit">Request Free Appointment</button>
+                </form>
+            </div>
+
+            <div id="success-message">
+                <div class="success-icon">✦</div>
+                <h2 style="font-family: 'Playfair Display'; font-size: 2.5rem; color: var(--gold); margin-bottom: 20px;">Request Received</h2>
+                <p style="letter-spacing: 1px; margin-bottom: 30px;">Thank you. Your private commission has been logged. Our concierge will call you within 24 hours to verify details.</p>
+                <div style="border-top: 1px solid #333; padding-top: 20px;">
+                    <p class="notice-text">We have sent confirmation details to our Master Tailor.</p>
+                </div>
+            </div>
+
+            <div class="footer-note" id="form-footer">
+                <p><strong>PLEASE NOTE:</strong> APPOINTMENT IS FREE. We will cross-check and confirm by calling you personally.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section">
+        
+        <div id="lookbook" style="padding-top: 40px;">
+            <h2 class="section-title">The Lookbook</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1593032465175-481ac7f401a0?auto=format&fit=crop&q=80&w=800" alt="Suit"><div class="gallery-overlay"><h4>Executive Navy Three-Piece</h4></div></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1617137984095-74e4e5e3613f?auto=format&fit=crop&q=80&w=800" alt="Shirt"><div class="gallery-overlay"><h4>Signature Egyptian Cotton</h4></div></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1598532163257-ae3c6b2524b6?auto=format&fit=crop&q=80&w=800" alt="Trousers"><div class="gallery-overlay"><h4>Italian Wool Trousers</h4></div></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1621072156002-e2fcced0b170?auto=format&fit=crop&q=80&w=800" alt="Waistcoat"><div class="gallery-overlay"><h4>Heritage Tweed Waistcoat</h4></div></div>
+            </div>
+        </div>
+
+        <div class="info-grid">
+            <div class="info-text">
+                <h3>About Us</h3>
+                <p>The Traveling Sartor brings the heritage of bespoke craftsmanship directly to your doorstep. We serve the modern elite who value both time and tradition.</p>
+                <h3>What We Do</h3>
+                <p>We provide a full-service tailoring experience at home. From high-thread-count shirts to hand-canvassed three-piece suits, our master tailors handle it all.</p>
+            </div>
+            <div class="info-text">
+                <h3>Why Choose Us?</h3>
+                <p><strong>Privacy:</strong> Precise consultations in your personal environment.</p>
+                <p><strong>Excellence:</strong> Premium fabrics sourced from the world's finest mills.</p>
+                <p><strong>Precision:</strong> Our signature 32-point measurement system.</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">The Procedure</h2>
+        <div class="procedure-steps">
+            <div class="step-card"><span class="step-number">01</span><h4>Booking</h4><p>Submit request & verify details.</p></div>
+            <div class="step-card"><span class="step-number">02</span><h4>Consultation</h4><p>Tailor visits for measurements.</p></div>
+            <div class="step-card"><span class="step-number">03</span><h4>Crafting</h4><p>Hand-stitched by master artisans.</p></div>
+            <div class="step-card"><span class="step-number">04</span><h4>Delivery</h4><p>Final fitting & hand delivery.</p></div>
+        </div>
+
+        <div class="contact-box" style="margin-top: 100px;">
+            <h2 class="section-title">Contact Us</h2>
+            <p>For urgent inquiries or corporate bookings:</p>
+            <p style="font-size: 1.5rem; color: var(--gold); margin: 20px 0;">+91 96433-18021</p>
+            <p>RoyalClothingParadise@gmail.com</p>
+            <p>Available Monday — Friday, 9:00 AM to 8:00 PM</p>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 40px; color: #444; font-size: 0.8rem; border-top: 1px solid #1a1f29;">
+        &copy; 2026 The Traveling Sartor. All Rights Reserved.
+    </footer>
+
+    <script>
+        var form = document.getElementById("tailorForm");
+        async function handleSubmit(event) {
+          event.preventDefault();
+          var status = document.getElementById("success-message");
+          var data = new FormData(event.target);
+          fetch(event.target.action, {
+            method: form.method,
+            body: data,
+            headers: { 'Accept': 'application/json' }
+          }).then(response => {
+            if (response.ok) {
+              document.getElementById('booking-form-area').style.display = 'none';
+              document.getElementById('form-footer').style.display = 'none';
+              status.style.display = "block";
+              window.scrollTo({ top: document.querySelector('.booking-card').offsetTop - 50, behavior: 'smooth' });
+            } else {
+              alert("Oops! There was a problem submitting your form");
+            }
+          }).catch(error => {
+            alert("Oops! There was a problem submitting your form");
+          });
+        }
+        form.addEventListener("submit", handleSubmit)
+    </script>
+</body>
+</html>
